@@ -24,6 +24,30 @@
           "value": "该猜想给出了由正负整数下标共同定义的生成级数在模四意义下的完整结果。"
         }
       },
+      "review": {
+        "boundary_cases": "At N=0 the coefficient is 1/2, also for K=0. The congruence begins at n=1 and excludes the constant coefficient one.",
+        "correspondence": {
+          "conclusion": "For each natural degree n > 0, the integer coefficient of A has remainder two upon division by four.",
+          "correspondence": "The summand orders 0, j and 2k² at zero, positive j and negative j=-k respectively justify comparing all nonnegative degrees through finite windows. Fixed existence and uniqueness identify the normalized series with generatingSeries 2.",
+          "definitions": "A is an ordinary series over ℤ. Its bilateral summands are evaluated in ℚ((x)) with j in ℤ and exponent 2j−1 on both binomial factors.",
+          "hypotheses": "The integer series has A(0)=1. In every window K ≥ N the degree-N Laurent coefficient of the sum equals that of the constant 1/2.",
+          "reviewer": "site-review-TYhyCpOrlIkwWw4aegvMTvPXtmR26-6H9_lzAjAfRVE",
+          "scope": "The target covers exactly A381362 at c=2. The A381363 conjecture at c=3 is about a separately defined series.",
+          "source_statement": "OEIS A381362 COMMENTS asserts a(n) ≡ 2 modulo 4 for every n > 0. NAME and FORMULA (1) give the bilateral generating equation. EXAMPLE and PROG record the normalization."
+        },
+        "dependencies": "The frozen target imports Mathlib LaurentSeries and PowerSeries.WellKnown. The pinned TrureTuring file supplies the identification and positive-direction proof.",
+        "domains": "Integer power-series coefficients, rational Laurent-series arithmetic, signed summation indices and natural coefficient degrees and cutoffs.",
+        "evidence": {
+          "audit_sha256": "dfbefa4cb05b5844bfa9cbb80cdf09d4d7d5a4ac2935c3ef416080900b9079cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ed3b8d7c73e1c9c360de30220d78eaaee11e592d12c2fcb58b1f1512febdd06"
+        },
+        "nonvacuity": "The fixed generating_equation at c=2 gives a witness satisfying both hypotheses. The fixed generating_unique identifies every normalized solution with that witness.",
+        "preparer": "site-publication-1d08f6bd0dbf64c99d87c00f31a97fdf725beb3b",
+        "reviewer": "site-review-TYhyCpOrlIkwWw4aegvMTvPXtmR26-6H9_lzAjAfRVE",
+        "source_sha256": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0",
+        "target_digest": "2fd570dbb65c8e60c2e0db728ba747e59280ead93bc0344512e4466127115334"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "1d08f6bd0dbf64c99d87c00f31a97fdf725beb3b",
         "sha256": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fd570dbb65c8e60c2e0db728ba747e59280ead93bc0344512e4466127115334"
     }
   }

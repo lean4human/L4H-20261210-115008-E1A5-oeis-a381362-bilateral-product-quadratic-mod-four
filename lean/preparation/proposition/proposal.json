@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A381362",
+      "id": "series-domain",
+      "lean_fragment": "  let B := hannaA381362Laurent A\n  x ^ j * B ^ j * (B ^ j + x) ^ (2 * j - 1) * (x ^ j + B) ^ (2 * j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "normalized by $A(0)=1$ and defined by the formal identity",
+      "id": "normalization",
+      "lean_fragment": "  x ^ j * B ^ j * (B ^ j + x) ^ (2 * j - 1) * (x ^ j + B) ^ (2 * j - 1)\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the individual summands in $\\mathbb Q((x))$ and the sum coefficientwise.",
+      "id": "laurent-domain",
+      "lean_fragment": "\nnoncomputable def hannaA381362Laurent : PowerSeries ℤ →+* LaurentSeries ℚ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac12=\\sum_{j\\in\\mathbb Z}\n  (xA(x))^j\\bigl(A(x)^j+x\\bigr)^{2j-1}\n  \\bigl(x^j+A(x)\\bigr)^{2j-1}.\n$$",
+      "id": "bilateral-summand",
+      "lean_fragment": "  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\nnoncomputable def hannaA381362Term (A : PowerSeries ℤ) (j : ℤ) : LaurentSeries ℚ :=\n  let x := hannaA381362Laurent X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The term at $j=0$ has $x$-order $0$. A term at $j>0$ has order $j$. For $j=-k<0$ it has order $2k^2$. Therefore for each $N\\ge 0$ and $K\\ge N$ the coefficient of $x^N$ in the bilateral sum is the coefficient in the finite sum over $-K\\le j\\le K$.",
+      "id": "coefficientwise-equation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every positive integer $n$,\n\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+      "id": "positive-index-congruence",
+      "lean_fragment": "    (∀ N K : ℕ, N ≤ K →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d08f6bd0dbf64c99d87c00f31a97fdf725beb3b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the Laurent equation coefficientwise and retains the congruence at every positive degree.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A381362. The fixed TrureTuring development gives existence, uniqueness and the congruence for c=2.",
+      "motivation": "The congruence determines the reduction modulo four of an integer series defined by a bilateral product identity.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A381362, normalized by $A(0)=1$ and defined by the formal identity\n\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z}\n  (xA(x))^j\\bigl(A(x)^j+x\\bigr)^{2j-1}\n  \\bigl(x^j+A(x)\\bigr)^{2j-1}.\n$$\n\nPaul D. Hanna conjectured that for every positive integer $n$,\n\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+      "title": "Hanna’s modulo-four conjecture for the bilateral product in OEIS A381362"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐系数解释 Laurent 生成方程，保留常数项归一化与每个正次数系数的同余要求。",
+      "credit": "Paul D. Hanna 在 OEIS A381362 提出猜想。TrureTuring 固定版本给出 c=2 时的存在性、唯一性与同余证明。",
+      "motivation": "这个模四规律给出了一条由双边乘积恒等式定义的整系数级数在模四意义下的全部系数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A381362 的普通生成级数，满足归一化条件 $A(0)=1$ 和以下形式恒等式。\n\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z}\n  (xA(x))^j\\bigl(A(x)^j+x\\bigr)^{2j-1}\n  \\bigl(x^j+A(x)\\bigr)^{2j-1}.\n$$\n\nPaul D. Hanna 猜想，对每个正整数 $n$，都有\n\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+      "title": "Hanna 的 OEIS A381362 双边乘积生成级数模四猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115008-E1A5-oeis-a381362-bilateral-product-quadratic-mod-four",
+  "review_scope": {
+    "boundary_cases": "At N=0 the coefficient is 1/2, also for K=0. The congruence begins at n=1 and excludes the constant coefficient one.",
+    "correspondence": {
+      "conclusion": "For each natural degree n > 0, the integer coefficient of A has remainder two upon division by four.",
+      "correspondence": "The summand orders 0, j and 2k² at zero, positive j and negative j=-k respectively justify comparing all nonnegative degrees through finite windows. Fixed existence and uniqueness identify the normalized series with generatingSeries 2.",
+      "definitions": "A is an ordinary series over ℤ. Its bilateral summands are evaluated in ℚ((x)) with j in ℤ and exponent 2j−1 on both binomial factors.",
+      "hypotheses": "The integer series has A(0)=1. In every window K ≥ N the degree-N Laurent coefficient of the sum equals that of the constant 1/2.",
+      "reviewer": "site-review-TYhyCpOrlIkwWw4aegvMTvPXtmR26-6H9_lzAjAfRVE",
+      "scope": "The target covers exactly A381362 at c=2. The A381363 conjecture at c=3 is about a separately defined series.",
+      "source_statement": "OEIS A381362 COMMENTS asserts a(n) ≡ 2 modulo 4 for every n > 0. NAME and FORMULA (1) give the bilateral generating equation. EXAMPLE and PROG record the normalization."
+    },
+    "dependencies": "The frozen target imports Mathlib LaurentSeries and PowerSeries.WellKnown. The pinned TrureTuring file supplies the identification and positive-direction proof.",
+    "domains": "Integer power-series coefficients, rational Laurent-series arithmetic, signed summation indices and natural coefficient degrees and cutoffs.",
+    "nonvacuity": "The fixed generating_equation at c=2 gives a witness satisfying both hypotheses. The fixed generating_unique identifies every normalized solution with that witness.",
+    "preparer": "site-publication-1d08f6bd0dbf64c99d87c00f31a97fdf725beb3b",
+    "reviewer": "site-review-TYhyCpOrlIkwWw4aegvMTvPXtmR26-6H9_lzAjAfRVE",
+    "source_sha256": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0",
+    "target_digest": "2fd570dbb65c8e60c2e0db728ba747e59280ead93bc0344512e4466127115334"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A381362, COMMENTS, “Conjecture: for n > 0, a(n) == 2 (mod 4).” The generating equation is in NAME and FORMULA (1). The normalization is in EXAMPLE and the PARI initialization in PROG.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A381362. TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies generating_equation and generating_unique for the normalized integer series and proves the congruence at every positive index in hanna_conjecture_a381362.",
+    "revision": "1d08f6bd0dbf64c99d87c00f31a97fdf725beb3b",
+    "sha256": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0"
+  },
+  "source_digest": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0",
+  "sources": {
+    "README.md": {
+      "sha256": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.PowerSeries.WellKnown\n\nopen PowerSeries\n\nnoncomputable def hannaA381362Laurent : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\nnoncomputable def hannaA381362Term (A : PowerSeries ℤ) (j : ℤ) : LaurentSeries ℚ :=\n  let x := hannaA381362Laurent X\n  let B := hannaA381362Laurent A\n  x ^ j * B ^ j * (B ^ j + x) ^ (2 * j - 1) * (x ^ j + B) ^ (2 * j - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 1 →\n    (∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (hannaA381362Term A j).coeff (N : ℤ)) =\n        if N = 0 then (1 / 2 : ℚ) else 0) →\n    ∀ n : ℕ, 0 < n → coeff n A % 4 = 2\n",
+    "state": "preparing",
+    "target_digest": "2fd570dbb65c8e60c2e0db728ba747e59280ead93bc0344512e4466127115334"
+  },
+  "target_id": "proposition"
+}

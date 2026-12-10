@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient of degree zero belongs to the series and is fixed by normalization. The conclusion starts at degree one.",
+      "clause": "series-domain",
+      "conclusion": "Every positive-degree coefficient of each such integer series is required to be congruent to two modulo four.",
+      "definitions": "PowerSeries ℤ represents the ordinary series with an integer coefficient at each nonnegative degree.",
+      "dependencies": "Mathlib PowerSeries and coeff supply the target coefficient domain. The existence witness is independently cited from the upstream Lean file.",
+      "hypotheses": "The universal series must have constant coefficient one and satisfy the complete bilateral identity.",
+      "nonvacuity": "At the pinned revision generating_equation for c=2 supplies a normalized integer series satisfying the equation.",
+      "quantifiers": "The universal binder ranges over all integer power series, with natural-number coefficient degrees.",
+      "scope_and_credit": "Hanna’s conjecture concerns A381362. Fixed uniqueness makes the universal formulation equivalent to using its named generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at index zero according to OFFSET. The term there is one in EXAMPLE and PROG.",
+      "clause": "normalization",
+      "conclusion": "The normalization and the equation select the intended series before imposing the positive-index modulo-four conclusion.",
+      "definitions": "The constant coefficient constantCoeff A is the value A(0) of the ordinary generating series.",
+      "dependencies": "The target uses Mathlib constantCoeff. OEIS EXAMPLE and PROG document the value independently.",
+      "hypotheses": "The first premise is constantCoeff A = 1, as recorded by EXAMPLE and the PARI initialization.",
+      "nonvacuity": "For c=2 the fixed generating_equation declaration gives the same constant coefficient and the full window hypothesis.",
+      "quantifiers": "The constant term restriction applies to the same universally quantified A that appears in the equation and conclusion.",
+      "scope_and_credit": "The value one is from Hanna’s series definition. The fixed TrureTuring existence and uniqueness declarations characterize that normalized series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the inverse factors have constant terms 1 and 1/2, and the summand has order zero and coefficient 1/2.",
+      "clause": "laurent-domain",
+      "conclusion": "The equation is interpreted over rational Laurent series so signed powers and the constant 1/2 are defined.",
+      "definitions": "PowerSeries.map casts the coefficients from integers to rationals. HahnSeries.ofPowerSeries embeds the series into LaurentSeries ℚ.",
+      "dependencies": "The target uses Mathlib Laurent series and the integer-to-rational ring homomorphism, whose fixed upstream counterpart is embed.",
+      "hypotheses": "Normalization makes A a unit of order zero. The formal variable and every factor used with a negative exponent have nonzero Laurent values.",
+      "nonvacuity": "The fixed existence assertion for c=2 uses the same embedding and provides a witness in the original integer coefficient domain.",
+      "quantifiers": "The map is defined for all integer power series and used at every signed integer summation index.",
+      "scope_and_credit": "This is the Laurent interpretation of Hanna’s signed-index formula. Taking residues concerns the original integer coefficients of A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the product is (1+x)⁻¹(1+A)⁻¹. At j>0 its order is j and at j=-k its order is 2k².",
+      "clause": "bilateral-summand",
+      "conclusion": "The factors B^j+x and x^j+B each have the same exponent 2*j−1, matching both factors in OEIS FORMULA (1).",
+      "definitions": "The target x and B are the Laurent images of X and A. By multiplicativity of integer powers, x^j B^j is (xB)^j.",
+      "dependencies": "Mathlib supplies integer powers. The pinned laurentTerm at c=2 unfolds to the frozen hannaA381362Term.",
+      "hypotheses": "The constant coefficient one condition ensures the nonzero leading factors used in the signed power interpretation.",
+      "nonvacuity": "The pinned generating_equation at c=2 provides an integer-series witness for the equation using the same Laurent summand.",
+      "quantifiers": "The summation index j ranges over the signed integers. Its signed value controls every exponent in the term.",
+      "scope_and_credit": "Hanna’s A381362 uses the exponent 2j−1. The separate OEIS entry A381363 has exponent 3j−1 and a different series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N=0 even K=0 is permitted and the zero term supplies 1/2. At positive N the required right side is zero.",
+      "clause": "coefficientwise-equation",
+      "conclusion": "Terms outside the window have order greater than N and all terms have nonnegative order. The window equalities therefore express the full coefficientwise identity.",
+      "definitions": "N is the Laurent coefficient degree and Finset.Icc constructs the inclusive finite index window. The right side is the degree-N coefficient of 1/2.",
+      "dependencies": "Mathlib supplies coefficient extraction and inclusive intervals. The fixed generating_equation and generating_unique give existence and uniqueness for exactly this hypothesis.",
+      "hypotheses": "Given normalization, the orders at zero and positive j are 0 and j. For j=-k the contributions to order are −k and k(2k+1), totaling 2k².",
+      "nonvacuity": "The fixed generating_equation for c=2 witnesses every finite-window equality for the normalized series generatingSeries 2.",
+      "quantifiers": "For all natural N and all natural K with N ≤ K, the equality uses every integer summation index in the closed interval [-K,K].",
+      "scope_and_credit": "The finite windows encode Hanna’s FORMULA (1) without changing the equation or its unknown integer generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n=0 is excluded from the modulo-four claim and is fixed by the normalization. Every index starting at one is included.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The frozen conclusion agrees with the positive assertion in Hanna’s COMMENTS and the fixed instance proves that direction.",
+      "definitions": "The integer a(n) is coeff n A. Remainder two modulo the positive integer four expresses the source congruence.",
+      "dependencies": "The target uses Mathlib integer remainder and coefficients. The solution calls generating_unique and hanna_conjecture_a381362 in the fixed TrureTuring module.",
+      "hypotheses": "Both normalization and the full bilateral equation are premises on A. Positivity is a separate restriction on n.",
+      "nonvacuity": "The fixed existence and uniqueness declarations identify the normalized equation solution as generatingSeries 2, whose positive coefficients satisfy the cited theorem.",
+      "quantifiers": "Every natural n with 0 < n is covered for each A satisfying the two premises, with no upper bound on n.",
+      "scope_and_credit": "Paul D. Hanna is the proposer. TrureTuring supplies the fixed positive-direction formal proof for the whole c=2 instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ed3b8d7c73e1c9c360de30220d78eaaee11e592d12c2fcb58b1f1512febdd06",
+  "repository": "lean4human/L4H-20261210-115008-E1A5-oeis-a381362-bilateral-product-quadratic-mod-four",
+  "reviewer_operation": "site-review-TYhyCpOrlIkwWw4aegvMTvPXtmR26-6H9_lzAjAfRVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A381362 states one conjecture in COMMENTS. NAME and FORMULA (1) fix the signed summands, and the FORMULA introduction, OFFSET, EXAMPLE and PROG give the coefficient series, its starting degree and its normalization. The six clauses account for the integer coefficient domain, normalization, Laurent arithmetic, exact signed summands, equality to 1/2 in all finite windows, and the congruence at every positive index. The orders are nonnegative and bound the finite windows, with no negative-degree obligations. Fixed existence and uniqueness make the statement about the named series equivalent to the frozen universal conditional. FORMULA (2) gives the same identity after factoring the two bases and reversing the bilateral index. The separately numbered OEIS entry A381363 uses exponent 3j−1.",
+  "source_digest": "251678e1e3d07c69a2c0b7146970c2d66a01f3a9eb331fdf3c870bc20880c9b0",
+  "target_id": "proposition"
+}
